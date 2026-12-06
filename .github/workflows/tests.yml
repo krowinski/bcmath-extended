@@ -7,7 +7,8 @@ jobs:
 
     strategy:
       matrix:
-        php: [ '8.4' ]
+        php: [ '8.4', '8.5', '8.6' ]
+      fail-fast: false
 
     steps:
       - name: Checkout
@@ -45,6 +46,7 @@ jobs:
         run: composer cs:check
 
       - name: Generate test coverage badge
+        if: matrix.php == '8.4'
         uses: timkrase/phpunit-coverage-badge@v1.2.0
         with:
           coverage_badge_path: 'badge-coverage.svg'
