@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1796586067">
-  <project timestamp="1796586067" name="Clover Coverage">
+<coverage generated="1796587704">
+  <project timestamp="1796587704" name="Clover Coverage">
     <package name="BCMathExtended">
       <file name="/home/runner/work/bcmath-extended/bcmath-extended/src/BCMathExtended/BC.php">
         <class name="BCMathExtended\BC" namespace="BCMathExtended">
-          <metrics complexity="166" methods="70" coveredmethods="70" conditionals="0" coveredconditionals="0" statements="366" coveredstatements="366" elements="436" coveredelements="436"/>
+          <metrics complexity="169" methods="70" coveredmethods="70" conditionals="0" coveredconditionals="0" statements="367" coveredstatements="367" elements="437" coveredelements="437"/>
         </class>
         <line num="31" type="method" name="rand" visibility="public" complexity="7" crap="7" count="9"/>
         <line num="33" type="stmt" count="9"/>
@@ -19,15 +19,15 @@
         <line num="48" type="stmt" count="3"/>
         <line num="49" type="stmt" count="3"/>
         <line num="52" type="stmt" count="3"/>
-        <line num="55" type="method" name="convertToNumber" visibility="public" complexity="7" crap="7" count="4771"/>
-        <line num="57" type="stmt" count="4771"/>
-        <line num="58" type="stmt" count="2414"/>
-        <line num="61" type="stmt" count="4691"/>
-        <line num="62" type="stmt" count="295"/>
-        <line num="66" type="stmt" count="4681"/>
+        <line num="55" type="method" name="convertToNumber" visibility="public" complexity="7" crap="7" count="4772"/>
+        <line num="57" type="stmt" count="4772"/>
+        <line num="58" type="stmt" count="2415"/>
+        <line num="61" type="stmt" count="4692"/>
+        <line num="62" type="stmt" count="296"/>
+        <line num="66" type="stmt" count="4682"/>
         <line num="67" type="stmt" count="413"/>
-        <line num="71" type="stmt" count="4470"/>
-        <line num="72" type="stmt" count="4429"/>
+        <line num="71" type="stmt" count="4471"/>
+        <line num="72" type="stmt" count="4430"/>
         <line num="75" type="stmt" count="44"/>
         <line num="83" type="method" name="expandScientific" visibility="private" complexity="8" crap="8" count="413"/>
         <line num="85" type="stmt" count="413"/>
@@ -49,8 +49,8 @@
         <line num="109" type="stmt" count="1"/>
         <line num="110" type="stmt" count="1"/>
         <line num="113" type="stmt" count="1"/>
-        <line num="116" type="method" name="hasDecimalPoint" visibility="protected" complexity="1" crap="1" count="3323"/>
-        <line num="118" type="stmt" count="3323"/>
+        <line num="116" type="method" name="hasDecimalPoint" visibility="protected" complexity="1" crap="1" count="2262"/>
+        <line num="118" type="stmt" count="2262"/>
         <line num="124" type="method" name="isFloat" visibility="protected" complexity="2" crap="2" count="1561"/>
         <line num="126" type="stmt" count="1561"/>
         <line num="128" type="stmt" count="1561"/>
@@ -96,173 +96,171 @@
         <line num="206" type="stmt" count="44"/>
         <line num="207" type="stmt" count="30"/>
         <line num="210" type="stmt" count="44"/>
-        <line num="213" type="method" name="add" visibility="public" complexity="1" crap="1" count="155"/>
-        <line num="218" type="stmt" count="155"/>
-        <line num="219" type="stmt" count="155"/>
-        <line num="221" type="stmt" count="155"/>
-        <line num="223" type="stmt" count="155"/>
-        <line num="226" type="method" name="formatTrailingZeroes" visibility="protected" complexity="2" crap="2" count="1509"/>
-        <line num="228" type="stmt" count="1509"/>
-        <line num="229" type="stmt" count="1509"/>
-        <line num="232" type="stmt" count="1"/>
-        <line num="235" type="method" name="trimTrailingZeroes" visibility="protected" complexity="3" crap="3" count="2094"/>
-        <line num="237" type="stmt" count="2094"/>
-        <line num="239" type="stmt" count="2094"/>
-        <line num="240" type="stmt" count="1866"/>
-        <line num="243" type="stmt" count="2094"/>
-        <line num="245" type="stmt" count="2094"/>
-        <line num="251" type="method" name="exp" visibility="public" complexity="1" crap="1" count="113"/>
-        <line num="253" type="stmt" count="113"/>
-        <line num="255" type="stmt" count="113"/>
-        <line num="261" type="method" name="expWork" visibility="protected" complexity="7" crap="7" count="418"/>
-        <line num="263" type="stmt" count="418"/>
-        <line num="264" type="stmt" count="418"/>
-        <line num="265" type="stmt" count="418"/>
-        <line num="266" type="stmt" count="25"/>
-        <line num="268" type="stmt" count="406"/>
-        <line num="269" type="stmt" count="1"/>
-        <line num="275" type="stmt" count="405"/>
-        <line num="276" type="stmt" count="405"/>
+        <line num="213" type="method" name="add" visibility="public" complexity="1" crap="1" count="156"/>
+        <line num="218" type="stmt" count="156"/>
+        <line num="219" type="stmt" count="156"/>
+        <line num="221" type="stmt" count="156"/>
+        <line num="223" type="stmt" count="156"/>
+        <line num="226" type="method" name="formatTrailingZeroes" visibility="protected" complexity="2" crap="2" count="1510"/>
+        <line num="228" type="stmt" count="1510"/>
+        <line num="229" type="stmt" count="1510"/>
+        <line num="232" type="stmt" count="2"/>
+        <line num="235" type="method" name="trimTrailingZeroes" visibility="protected" complexity="6" crap="6" count="2095"/>
+        <line num="237" type="stmt" count="2095"/>
+        <line num="240" type="stmt" count="2095"/>
+        <line num="241" type="stmt" count="1516"/>
+        <line num="244" type="stmt" count="899"/>
+        <line num="245" type="stmt" count="899"/>
+        <line num="248" type="stmt" count="899"/>
+        <line num="254" type="method" name="exp" visibility="public" complexity="1" crap="1" count="113"/>
+        <line num="256" type="stmt" count="113"/>
+        <line num="258" type="stmt" count="113"/>
+        <line num="264" type="method" name="expWork" visibility="protected" complexity="7" crap="7" count="418"/>
+        <line num="266" type="stmt" count="418"/>
+        <line num="267" type="stmt" count="418"/>
+        <line num="268" type="stmt" count="418"/>
+        <line num="269" type="stmt" count="25"/>
+        <line num="271" type="stmt" count="406"/>
+        <line num="272" type="stmt" count="1"/>
         <line num="278" type="stmt" count="405"/>
         <line num="279" type="stmt" count="405"/>
-        <line num="280" type="stmt" count="405"/>
         <line num="281" type="stmt" count="405"/>
         <line num="282" type="stmt" count="405"/>
         <line num="283" type="stmt" count="405"/>
         <line num="284" type="stmt" count="405"/>
+        <line num="285" type="stmt" count="405"/>
         <line num="286" type="stmt" count="405"/>
-        <line num="288" type="stmt" count="405"/>
+        <line num="287" type="stmt" count="405"/>
         <line num="289" type="stmt" count="405"/>
+        <line num="291" type="stmt" count="405"/>
         <line num="292" type="stmt" count="405"/>
-        <line num="298" type="method" name="workScale" visibility="protected" complexity="1" crap="1" count="651"/>
-        <line num="300" type="stmt" count="651"/>
-        <line num="307" type="method" name="finalizeScale" visibility="protected" complexity="1" crap="1" count="650"/>
-        <line num="309" type="stmt" count="650"/>
-        <line num="311" type="stmt" count="650"/>
-        <line num="314" type="method" name="mul" visibility="public" complexity="1" crap="1" count="230"/>
-        <line num="319" type="stmt" count="230"/>
-        <line num="320" type="stmt" count="230"/>
-        <line num="322" type="stmt" count="230"/>
-        <line num="324" type="stmt" count="230"/>
-        <line num="327" type="method" name="div" visibility="public" complexity="2" crap="2" count="320"/>
-        <line num="332" type="stmt" count="320"/>
-        <line num="334" type="stmt" count="320"/>
-        <line num="335" type="stmt" count="1"/>
-        <line num="338" type="stmt" count="319"/>
-        <line num="340" type="stmt" count="319"/>
-        <line num="348" type="method" name="log" visibility="public" complexity="6" crap="6" count="344"/>
-        <line num="350" type="stmt" count="344"/>
-        <line num="351" type="stmt" count="344"/>
-        <line num="352" type="stmt" count="4"/>
-        <line num="354" type="stmt" count="341"/>
-        <line num="355" type="stmt" count="2"/>
-        <line num="358" type="stmt" count="340"/>
-        <line num="362" type="stmt" count="340"/>
-        <line num="363" type="stmt" count="340"/>
-        <line num="364" type="stmt" count="16"/>
-        <line num="365" type="stmt" count="16"/>
-        <line num="366" type="stmt" count="16"/>
+        <line num="295" type="stmt" count="405"/>
+        <line num="301" type="method" name="workScale" visibility="protected" complexity="1" crap="1" count="651"/>
+        <line num="303" type="stmt" count="651"/>
+        <line num="310" type="method" name="finalizeScale" visibility="protected" complexity="1" crap="1" count="650"/>
+        <line num="312" type="stmt" count="650"/>
+        <line num="314" type="stmt" count="650"/>
+        <line num="317" type="method" name="mul" visibility="public" complexity="1" crap="1" count="231"/>
+        <line num="322" type="stmt" count="231"/>
+        <line num="323" type="stmt" count="231"/>
+        <line num="325" type="stmt" count="231"/>
+        <line num="327" type="stmt" count="231"/>
+        <line num="330" type="method" name="div" visibility="public" complexity="2" crap="2" count="321"/>
+        <line num="335" type="stmt" count="321"/>
+        <line num="337" type="stmt" count="321"/>
+        <line num="338" type="stmt" count="1"/>
+        <line num="341" type="stmt" count="320"/>
+        <line num="343" type="stmt" count="320"/>
+        <line num="351" type="method" name="log" visibility="public" complexity="6" crap="6" count="344"/>
+        <line num="353" type="stmt" count="344"/>
+        <line num="354" type="stmt" count="344"/>
+        <line num="355" type="stmt" count="4"/>
+        <line num="357" type="stmt" count="341"/>
+        <line num="358" type="stmt" count="2"/>
+        <line num="361" type="stmt" count="340"/>
+        <line num="365" type="stmt" count="340"/>
+        <line num="366" type="stmt" count="340"/>
+        <line num="367" type="stmt" count="16"/>
         <line num="368" type="stmt" count="16"/>
         <line num="369" type="stmt" count="16"/>
-        <line num="370" type="stmt" count="16"/>
         <line num="371" type="stmt" count="16"/>
         <line num="372" type="stmt" count="16"/>
-        <line num="375" type="stmt" count="340"/>
-        <line num="376" type="stmt" count="340"/>
+        <line num="373" type="stmt" count="16"/>
+        <line num="374" type="stmt" count="16"/>
+        <line num="375" type="stmt" count="16"/>
         <line num="378" type="stmt" count="340"/>
         <line num="379" type="stmt" count="340"/>
         <line num="381" type="stmt" count="340"/>
-        <line num="383" type="stmt" count="340"/>
+        <line num="382" type="stmt" count="340"/>
         <line num="384" type="stmt" count="340"/>
         <line num="386" type="stmt" count="340"/>
         <line num="387" type="stmt" count="340"/>
-        <line num="389" type="stmt" count="335"/>
-        <line num="391" type="stmt" count="340"/>
-        <line num="392" type="stmt" count="340"/>
+        <line num="389" type="stmt" count="340"/>
+        <line num="390" type="stmt" count="340"/>
+        <line num="392" type="stmt" count="335"/>
         <line num="394" type="stmt" count="340"/>
-        <line num="400" type="method" name="decimalExponent" visibility="private" complexity="3" crap="3" count="340"/>
-        <line num="402" type="stmt" count="340"/>
-        <line num="403" type="stmt" count="326"/>
-        <line num="406" type="stmt" count="33"/>
-        <line num="409" type="method" name="compare" visibility="public" complexity="1" crap="1" count="77"/>
-        <line num="414" type="stmt" count="77"/>
-        <line num="415" type="stmt" count="77"/>
+        <line num="395" type="stmt" count="340"/>
+        <line num="397" type="stmt" count="340"/>
+        <line num="403" type="method" name="decimalExponent" visibility="private" complexity="3" crap="3" count="340"/>
+        <line num="405" type="stmt" count="340"/>
+        <line num="406" type="stmt" count="326"/>
+        <line num="409" type="stmt" count="33"/>
+        <line num="412" type="method" name="compare" visibility="public" complexity="1" crap="1" count="77"/>
         <line num="417" type="stmt" count="77"/>
-        <line num="420" type="method" name="sub" visibility="public" complexity="1" crap="1" count="187"/>
-        <line num="425" type="stmt" count="187"/>
-        <line num="426" type="stmt" count="187"/>
-        <line num="428" type="stmt" count="187"/>
-        <line num="430" type="stmt" count="187"/>
-        <line num="433" type="method" name="sqrt" visibility="public" complexity="1" crap="1" count="67"/>
-        <line num="435" type="stmt" count="67"/>
-        <line num="437" type="stmt" count="67"/>
-        <line num="439" type="stmt" count="67"/>
-        <line num="442" type="method" name="setTrimTrailingZeroes" visibility="public" complexity="1" crap="1" count="4693"/>
-        <line num="444" type="stmt" count="4693"/>
-        <line num="450" type="method" name="max" visibility="public" complexity="1" crap="1" count="42"/>
-        <line num="452" type="stmt" count="42"/>
-        <line num="460" type="method" name="extreme" visibility="protected" complexity="4" crap="4" count="83"/>
-        <line num="462" type="stmt" count="83"/>
-        <line num="463" type="stmt" count="83"/>
-        <line num="464" type="stmt" count="82"/>
-        <line num="465" type="stmt" count="82"/>
-        <line num="469" type="stmt" count="83"/>
-        <line num="472" type="method" name="parseValues" visibility="protected" complexity="3" crap="3" count="165"/>
-        <line num="474" type="stmt" count="165"/>
-        <line num="475" type="stmt" count="165"/>
+        <line num="418" type="stmt" count="77"/>
+        <line num="420" type="stmt" count="77"/>
+        <line num="423" type="method" name="sub" visibility="public" complexity="1" crap="1" count="188"/>
+        <line num="428" type="stmt" count="188"/>
+        <line num="429" type="stmt" count="188"/>
+        <line num="431" type="stmt" count="188"/>
+        <line num="433" type="stmt" count="188"/>
+        <line num="436" type="method" name="sqrt" visibility="public" complexity="1" crap="1" count="67"/>
+        <line num="438" type="stmt" count="67"/>
+        <line num="440" type="stmt" count="67"/>
+        <line num="442" type="stmt" count="67"/>
+        <line num="445" type="method" name="setTrimTrailingZeroes" visibility="public" complexity="1" crap="1" count="4694"/>
+        <line num="447" type="stmt" count="4694"/>
+        <line num="453" type="method" name="max" visibility="public" complexity="1" crap="1" count="42"/>
+        <line num="455" type="stmt" count="42"/>
+        <line num="463" type="method" name="extreme" visibility="protected" complexity="4" crap="4" count="83"/>
+        <line num="465" type="stmt" count="83"/>
+        <line num="466" type="stmt" count="83"/>
+        <line num="467" type="stmt" count="82"/>
+        <line num="468" type="stmt" count="82"/>
+        <line num="472" type="stmt" count="83"/>
+        <line num="475" type="method" name="parseValues" visibility="protected" complexity="3" crap="3" count="165"/>
+        <line num="477" type="stmt" count="165"/>
         <line num="478" type="stmt" count="165"/>
-        <line num="484" type="method" name="min" visibility="public" complexity="1" crap="1" count="42"/>
-        <line num="486" type="stmt" count="42"/>
-        <line num="489" type="method" name="powMod" visibility="public" complexity="6" crap="6" count="69"/>
-        <line num="495" type="stmt" count="69"/>
-        <line num="496" type="stmt" count="69"/>
-        <line num="497" type="stmt" count="69"/>
+        <line num="481" type="stmt" count="165"/>
+        <line num="487" type="method" name="min" visibility="public" complexity="1" crap="1" count="42"/>
+        <line num="489" type="stmt" count="42"/>
+        <line num="492" type="method" name="powMod" visibility="public" complexity="6" crap="6" count="69"/>
+        <line num="498" type="stmt" count="69"/>
         <line num="499" type="stmt" count="69"/>
-        <line num="500" type="stmt" count="1"/>
-        <line num="503" type="stmt" count="68"/>
-        <line num="504" type="stmt" count="1"/>
-        <line num="508" type="stmt" count="67"/>
-        <line num="509" type="stmt" count="5"/>
-        <line num="510" type="stmt" count="5"/>
-        <line num="511" type="stmt" count="5"/>
+        <line num="500" type="stmt" count="69"/>
+        <line num="502" type="stmt" count="69"/>
+        <line num="503" type="stmt" count="1"/>
+        <line num="506" type="stmt" count="68"/>
+        <line num="507" type="stmt" count="1"/>
+        <line num="511" type="stmt" count="67"/>
         <line num="512" type="stmt" count="5"/>
         <line num="513" type="stmt" count="5"/>
         <line num="514" type="stmt" count="5"/>
         <line num="515" type="stmt" count="5"/>
         <line num="516" type="stmt" count="5"/>
         <line num="517" type="stmt" count="5"/>
-        <line num="519" type="stmt" count="62"/>
-        <line num="520" type="stmt" count="62"/>
-        <line num="521" type="stmt" count="62"/>
+        <line num="518" type="stmt" count="5"/>
+        <line num="519" type="stmt" count="5"/>
+        <line num="520" type="stmt" count="5"/>
         <line num="522" type="stmt" count="62"/>
         <line num="523" type="stmt" count="62"/>
-        <line num="526" type="stmt" count="67"/>
-        <line num="532" type="method" name="sign" visibility="public" complexity="3" crap="3" count="2020"/>
-        <line num="534" type="stmt" count="2020"/>
-        <line num="535" type="stmt" count="2020"/>
-        <line num="536" type="stmt" count="133"/>
-        <line num="539" type="stmt" count="1973"/>
-        <line num="542" type="method" name="isNegative" visibility="public" complexity="1" crap="1" count="1426"/>
-        <line num="544" type="stmt" count="1426"/>
-        <line num="547" type="method" name="isPositive" visibility="public" complexity="1" crap="1" count="40"/>
-        <line num="549" type="stmt" count="40"/>
-        <line num="552" type="method" name="isZero" visibility="public" complexity="1" crap="1" count="732"/>
-        <line num="554" type="stmt" count="732"/>
-        <line num="560" type="method" name="isInteger" visibility="public" complexity="1" crap="1" count="47"/>
-        <line num="562" type="stmt" count="47"/>
-        <line num="565" type="method" name="isEven" visibility="public" complexity="1" crap="1" count="117"/>
-        <line num="567" type="stmt" count="117"/>
-        <line num="570" type="method" name="isOdd" visibility="public" complexity="1" crap="1" count="46"/>
-        <line num="572" type="stmt" count="46"/>
-        <line num="575" type="method" name="toIntegerOrFail" visibility="protected" complexity="2" crap="2" count="1319"/>
-        <line num="577" type="stmt" count="1319"/>
-        <line num="578" type="stmt" count="1319"/>
-        <line num="579" type="stmt" count="12"/>
-        <line num="582" type="stmt" count="1311"/>
-        <line num="590" type="method" name="mod" visibility="public" complexity="1" crap="1" count="97"/>
-        <line num="595" type="stmt" count="97"/>
-        <line num="596" type="stmt" count="97"/>
-        <line num="597" type="stmt" count="97"/>
+        <line num="524" type="stmt" count="62"/>
+        <line num="525" type="stmt" count="62"/>
+        <line num="526" type="stmt" count="62"/>
+        <line num="529" type="stmt" count="67"/>
+        <line num="535" type="method" name="sign" visibility="public" complexity="3" crap="3" count="2021"/>
+        <line num="537" type="stmt" count="2021"/>
+        <line num="538" type="stmt" count="2021"/>
+        <line num="539" type="stmt" count="133"/>
+        <line num="542" type="stmt" count="1974"/>
+        <line num="545" type="method" name="isNegative" visibility="public" complexity="1" crap="1" count="1426"/>
+        <line num="547" type="stmt" count="1426"/>
+        <line num="550" type="method" name="isPositive" visibility="public" complexity="1" crap="1" count="40"/>
+        <line num="552" type="stmt" count="40"/>
+        <line num="555" type="method" name="isZero" visibility="public" complexity="1" crap="1" count="733"/>
+        <line num="557" type="stmt" count="733"/>
+        <line num="563" type="method" name="isInteger" visibility="public" complexity="1" crap="1" count="47"/>
+        <line num="565" type="stmt" count="47"/>
+        <line num="568" type="method" name="isEven" visibility="public" complexity="1" crap="1" count="117"/>
+        <line num="570" type="stmt" count="117"/>
+        <line num="573" type="method" name="isOdd" visibility="public" complexity="1" crap="1" count="46"/>
+        <line num="575" type="stmt" count="46"/>
+        <line num="578" type="method" name="toIntegerOrFail" visibility="protected" complexity="2" crap="2" count="1319"/>
+        <line num="580" type="stmt" count="1319"/>
+        <line num="581" type="stmt" count="1319"/>
+        <line num="582" type="stmt" count="12"/>
+        <line num="585" type="stmt" count="1311"/>
+        <line num="593" type="method" name="mod" visibility="public" complexity="1" crap="1" count="97"/>
         <line num="598" type="stmt" count="97"/>
         <line num="599" type="stmt" count="97"/>
         <line num="600" type="stmt" count="97"/>
@@ -277,172 +275,175 @@
         <line num="609" type="stmt" count="97"/>
         <line num="610" type="stmt" count="97"/>
         <line num="611" type="stmt" count="97"/>
-        <line num="618" type="method" name="intdiv" visibility="public" complexity="2" crap="2" count="62"/>
-        <line num="620" type="stmt" count="62"/>
-        <line num="621" type="stmt" count="62"/>
-        <line num="622" type="stmt" count="1"/>
-        <line num="625" type="stmt" count="61"/>
-        <line num="634" type="method" name="divmod" visibility="public" complexity="4" crap="4" count="63"/>
-        <line num="636" type="stmt" count="63"/>
-        <line num="637" type="stmt" count="63"/>
-        <line num="638" type="stmt" count="63"/>
-        <line num="639" type="stmt" count="1"/>
-        <line num="642" type="stmt" count="62"/>
-        <line num="643" type="stmt" count="62"/>
-        <line num="644" type="stmt" count="62"/>
-        <line num="645" type="stmt" count="26"/>
-        <line num="646" type="stmt" count="26"/>
-        <line num="649" type="stmt" count="62"/>
-        <line num="652" type="method" name="floor" visibility="public" complexity="2" crap="2" count="233"/>
-        <line num="654" type="stmt" count="233"/>
-        <line num="655" type="stmt" count="233"/>
-        <line num="656" type="stmt" count="188"/>
-        <line num="659" type="stmt" count="45"/>
-        <line num="665" type="method" name="truncate" visibility="public" complexity="1" crap="1" count="51"/>
-        <line num="667" type="stmt" count="51"/>
-        <line num="670" type="method" name="fact" visibility="public" complexity="4" crap="4" count="49"/>
-        <line num="672" type="stmt" count="49"/>
-        <line num="674" type="stmt" count="48"/>
-        <line num="675" type="stmt" count="1"/>
-        <line num="679" type="stmt" count="47"/>
-        <line num="680" type="stmt" count="47"/>
-        <line num="681" type="stmt" count="47"/>
+        <line num="612" type="stmt" count="97"/>
+        <line num="613" type="stmt" count="97"/>
+        <line num="614" type="stmt" count="97"/>
+        <line num="621" type="method" name="intdiv" visibility="public" complexity="2" crap="2" count="62"/>
+        <line num="623" type="stmt" count="62"/>
+        <line num="624" type="stmt" count="62"/>
+        <line num="625" type="stmt" count="1"/>
+        <line num="628" type="stmt" count="61"/>
+        <line num="637" type="method" name="divmod" visibility="public" complexity="4" crap="4" count="63"/>
+        <line num="639" type="stmt" count="63"/>
+        <line num="640" type="stmt" count="63"/>
+        <line num="641" type="stmt" count="63"/>
+        <line num="642" type="stmt" count="1"/>
+        <line num="645" type="stmt" count="62"/>
+        <line num="646" type="stmt" count="62"/>
+        <line num="647" type="stmt" count="62"/>
+        <line num="648" type="stmt" count="26"/>
+        <line num="649" type="stmt" count="26"/>
+        <line num="652" type="stmt" count="62"/>
+        <line num="655" type="method" name="floor" visibility="public" complexity="2" crap="2" count="233"/>
+        <line num="657" type="stmt" count="233"/>
+        <line num="658" type="stmt" count="233"/>
+        <line num="659" type="stmt" count="188"/>
+        <line num="662" type="stmt" count="45"/>
+        <line num="668" type="method" name="truncate" visibility="public" complexity="1" crap="1" count="51"/>
+        <line num="670" type="stmt" count="51"/>
+        <line num="673" type="method" name="fact" visibility="public" complexity="4" crap="4" count="49"/>
+        <line num="675" type="stmt" count="49"/>
+        <line num="677" type="stmt" count="48"/>
+        <line num="678" type="stmt" count="1"/>
         <line num="682" type="stmt" count="47"/>
-        <line num="683" type="stmt" count="39"/>
-        <line num="684" type="stmt" count="11"/>
-        <line num="685" type="stmt" count="11"/>
-        <line num="687" type="stmt" count="39"/>
-        <line num="690" type="stmt" count="47"/>
-        <line num="693" type="method" name="bitAnd" visibility="public" complexity="1" crap="1" count="233"/>
-        <line num="695" type="stmt" count="233"/>
-        <line num="698" type="method" name="bitOperatorHelper" visibility="protected" complexity="10" crap="10" count="695"/>
-        <line num="703" type="stmt" count="695"/>
-        <line num="704" type="stmt" count="692"/>
-        <line num="706" type="stmt" count="689"/>
-        <line num="707" type="stmt" count="689"/>
+        <line num="683" type="stmt" count="47"/>
+        <line num="684" type="stmt" count="47"/>
+        <line num="685" type="stmt" count="47"/>
+        <line num="686" type="stmt" count="39"/>
+        <line num="687" type="stmt" count="11"/>
+        <line num="688" type="stmt" count="11"/>
+        <line num="690" type="stmt" count="39"/>
+        <line num="693" type="stmt" count="47"/>
+        <line num="696" type="method" name="bitAnd" visibility="public" complexity="1" crap="1" count="233"/>
+        <line num="698" type="stmt" count="233"/>
+        <line num="701" type="method" name="bitOperatorHelper" visibility="protected" complexity="10" crap="10" count="695"/>
+        <line num="706" type="stmt" count="695"/>
+        <line num="707" type="stmt" count="692"/>
         <line num="709" type="stmt" count="689"/>
         <line num="710" type="stmt" count="689"/>
         <line num="712" type="stmt" count="689"/>
-        <line num="714" type="stmt" count="689"/>
+        <line num="713" type="stmt" count="689"/>
         <line num="715" type="stmt" count="689"/>
         <line num="717" type="stmt" count="689"/>
-        <line num="718" type="stmt" count="317"/>
+        <line num="718" type="stmt" count="689"/>
         <line num="720" type="stmt" count="689"/>
-        <line num="721" type="stmt" count="254"/>
-        <line num="724" type="stmt" count="689"/>
-        <line num="725" type="stmt" count="689"/>
-        <line num="726" type="stmt" count="689"/>
-        <line num="727" type="stmt" count="231"/>
-        <line num="728" type="stmt" count="231"/>
-        <line num="729" type="stmt" count="459"/>
-        <line num="730" type="stmt" count="232"/>
-        <line num="731" type="stmt" count="232"/>
-        <line num="732" type="stmt" count="228"/>
-        <line num="733" type="stmt" count="228"/>
-        <line num="734" type="stmt" count="228"/>
-        <line num="737" type="stmt" count="689"/>
-        <line num="738" type="stmt" count="305"/>
-        <line num="741" type="stmt" count="689"/>
-        <line num="743" type="stmt" count="689"/>
-        <line num="749" type="method" name="dec2bin" visibility="public" complexity="1" crap="1" count="757"/>
-        <line num="751" type="stmt" count="757"/>
-        <line num="759" type="method" name="toDigits" visibility="protected" complexity="6" crap="6" count="757"/>
-        <line num="761" type="stmt" count="757"/>
-        <line num="762" type="stmt" count="757"/>
-        <line num="763" type="stmt" count="756"/>
-        <line num="764" type="stmt" count="751"/>
-        <line num="765" type="stmt" count="751"/>
-        <line num="766" type="stmt" count="751"/>
-        <line num="769" type="stmt" count="756"/>
-        <line num="770" type="stmt" count="742"/>
-        <line num="773" type="stmt" count="756"/>
-        <line num="782" type="method" name="toChunks" visibility="protected" complexity="2" crap="2" count="1166"/>
-        <line num="784" type="stmt" count="1166"/>
-        <line num="786" type="stmt" count="1166"/>
-        <line num="788" type="stmt" count="1166"/>
+        <line num="721" type="stmt" count="317"/>
+        <line num="723" type="stmt" count="689"/>
+        <line num="724" type="stmt" count="254"/>
+        <line num="727" type="stmt" count="689"/>
+        <line num="728" type="stmt" count="689"/>
+        <line num="729" type="stmt" count="689"/>
+        <line num="730" type="stmt" count="231"/>
+        <line num="731" type="stmt" count="231"/>
+        <line num="732" type="stmt" count="459"/>
+        <line num="733" type="stmt" count="232"/>
+        <line num="734" type="stmt" count="232"/>
+        <line num="735" type="stmt" count="228"/>
+        <line num="736" type="stmt" count="228"/>
+        <line num="737" type="stmt" count="228"/>
+        <line num="740" type="stmt" count="689"/>
+        <line num="741" type="stmt" count="305"/>
+        <line num="744" type="stmt" count="689"/>
+        <line num="746" type="stmt" count="689"/>
+        <line num="752" type="method" name="dec2bin" visibility="public" complexity="1" crap="1" count="757"/>
+        <line num="754" type="stmt" count="757"/>
+        <line num="762" type="method" name="toDigits" visibility="protected" complexity="6" crap="6" count="757"/>
+        <line num="764" type="stmt" count="757"/>
+        <line num="765" type="stmt" count="757"/>
+        <line num="766" type="stmt" count="756"/>
+        <line num="767" type="stmt" count="751"/>
+        <line num="768" type="stmt" count="751"/>
+        <line num="769" type="stmt" count="751"/>
+        <line num="772" type="stmt" count="756"/>
+        <line num="773" type="stmt" count="742"/>
+        <line num="776" type="stmt" count="756"/>
+        <line num="785" type="method" name="toChunks" visibility="protected" complexity="2" crap="2" count="1166"/>
+        <line num="787" type="stmt" count="1166"/>
         <line num="789" type="stmt" count="1166"/>
-        <line num="790" type="stmt" count="1158"/>
-        <line num="791" type="stmt" count="1158"/>
-        <line num="794" type="stmt" count="1166"/>
-        <line num="800" type="method" name="appendChunk" visibility="protected" complexity="1" crap="1" count="1078"/>
-        <line num="803" type="stmt" count="1078"/>
-        <line num="811" type="method" name="fromDigits" visibility="protected" complexity="3" crap="3" count="757"/>
-        <line num="813" type="stmt" count="757"/>
-        <line num="814" type="stmt" count="757"/>
-        <line num="815" type="stmt" count="756"/>
-        <line num="816" type="stmt" count="756"/>
-        <line num="817" type="stmt" count="756"/>
+        <line num="791" type="stmt" count="1166"/>
+        <line num="792" type="stmt" count="1166"/>
+        <line num="793" type="stmt" count="1158"/>
+        <line num="794" type="stmt" count="1158"/>
+        <line num="797" type="stmt" count="1166"/>
+        <line num="803" type="method" name="appendChunk" visibility="protected" complexity="1" crap="1" count="1078"/>
+        <line num="806" type="stmt" count="1078"/>
+        <line num="814" type="method" name="fromDigits" visibility="protected" complexity="3" crap="3" count="757"/>
+        <line num="816" type="stmt" count="757"/>
+        <line num="817" type="stmt" count="757"/>
+        <line num="818" type="stmt" count="756"/>
         <line num="819" type="stmt" count="756"/>
+        <line num="820" type="stmt" count="756"/>
         <line num="822" type="stmt" count="756"/>
-        <line num="830" type="method" name="chunkDigits" visibility="protected" complexity="3" crap="3" count="1469"/>
-        <line num="832" type="stmt" count="1469"/>
-        <line num="833" type="stmt" count="3"/>
-        <line num="836" type="stmt" count="1467"/>
-        <line num="839" type="method" name="setScale" visibility="public" complexity="1" crap="1" count="5096"/>
-        <line num="841" type="stmt" count="5096"/>
-        <line num="842" type="stmt" count="5096"/>
-        <line num="845" type="method" name="getScaleForMethod" visibility="protected" complexity="2" crap="2" count="927"/>
-        <line num="847" type="stmt" count="927"/>
-        <line num="848" type="stmt" count="888"/>
-        <line num="851" type="stmt" count="69"/>
-        <line num="854" type="method" name="abs" visibility="public" complexity="2" crap="2" count="1497"/>
-        <line num="856" type="stmt" count="1497"/>
-        <line num="858" type="stmt" count="1497"/>
-        <line num="860" type="stmt" count="1497"/>
-        <line num="863" type="method" name="alignBinLength" visibility="protected" complexity="1" crap="1" count="689"/>
-        <line num="865" type="stmt" count="689"/>
-        <line num="868" type="method" name="recalculateNegative" visibility="protected" complexity="3" crap="3" count="456"/>
-        <line num="870" type="stmt" count="456"/>
-        <line num="871" type="stmt" count="456"/>
-        <line num="872" type="stmt" count="456"/>
+        <line num="825" type="stmt" count="756"/>
+        <line num="833" type="method" name="chunkDigits" visibility="protected" complexity="3" crap="3" count="1469"/>
+        <line num="835" type="stmt" count="1469"/>
+        <line num="836" type="stmt" count="3"/>
+        <line num="839" type="stmt" count="1467"/>
+        <line num="842" type="method" name="setScale" visibility="public" complexity="1" crap="1" count="5097"/>
+        <line num="844" type="stmt" count="5097"/>
+        <line num="845" type="stmt" count="5097"/>
+        <line num="848" type="method" name="getScaleForMethod" visibility="protected" complexity="2" crap="2" count="928"/>
+        <line num="850" type="stmt" count="928"/>
+        <line num="851" type="stmt" count="889"/>
+        <line num="854" type="stmt" count="70"/>
+        <line num="857" type="method" name="abs" visibility="public" complexity="2" crap="2" count="1497"/>
+        <line num="859" type="stmt" count="1497"/>
+        <line num="861" type="stmt" count="1497"/>
+        <line num="863" type="stmt" count="1497"/>
+        <line num="866" type="method" name="alignBinLength" visibility="protected" complexity="1" crap="1" count="689"/>
+        <line num="868" type="stmt" count="689"/>
+        <line num="871" type="method" name="recalculateNegative" visibility="protected" complexity="3" crap="3" count="456"/>
         <line num="873" type="stmt" count="456"/>
         <line num="874" type="stmt" count="456"/>
         <line num="875" type="stmt" count="456"/>
         <line num="876" type="stmt" count="456"/>
-        <line num="881" type="stmt" count="8"/>
-        <line num="884" type="method" name="bin2dec" visibility="public" complexity="1" crap="1" count="757"/>
-        <line num="886" type="stmt" count="757"/>
-        <line num="888" type="stmt" count="757"/>
-        <line num="891" type="method" name="bitOr" visibility="public" complexity="1" crap="1" count="234"/>
-        <line num="893" type="stmt" count="234"/>
-        <line num="896" type="method" name="bitXor" visibility="public" complexity="1" crap="1" count="230"/>
-        <line num="898" type="stmt" count="230"/>
-        <line num="901" type="method" name="roundHalfEven" visibility="public" complexity="1" crap="1" count="92"/>
-        <line num="903" type="stmt" count="92"/>
-        <line num="906" type="method" name="round" visibility="public" complexity="1" crap="1" count="115"/>
-        <line num="911" type="stmt" count="115"/>
-        <line num="914" type="method" name="roundUp" visibility="public" complexity="1" crap="1" count="67"/>
-        <line num="916" type="stmt" count="67"/>
-        <line num="919" type="method" name="ceil" visibility="public" complexity="2" crap="2" count="135"/>
-        <line num="921" type="stmt" count="135"/>
-        <line num="922" type="stmt" count="135"/>
-        <line num="923" type="stmt" count="90"/>
-        <line num="926" type="stmt" count="45"/>
-        <line num="932" type="method" name="format" visibility="public" complexity="3" crap="3" count="61"/>
-        <line num="938" type="stmt" count="61"/>
-        <line num="939" type="stmt" count="61"/>
-        <line num="940" type="stmt" count="61"/>
+        <line num="877" type="stmt" count="456"/>
+        <line num="878" type="stmt" count="456"/>
+        <line num="879" type="stmt" count="456"/>
+        <line num="884" type="stmt" count="8"/>
+        <line num="887" type="method" name="bin2dec" visibility="public" complexity="1" crap="1" count="757"/>
+        <line num="889" type="stmt" count="757"/>
+        <line num="891" type="stmt" count="757"/>
+        <line num="894" type="method" name="bitOr" visibility="public" complexity="1" crap="1" count="234"/>
+        <line num="896" type="stmt" count="234"/>
+        <line num="899" type="method" name="bitXor" visibility="public" complexity="1" crap="1" count="230"/>
+        <line num="901" type="stmt" count="230"/>
+        <line num="904" type="method" name="roundHalfEven" visibility="public" complexity="1" crap="1" count="92"/>
+        <line num="906" type="stmt" count="92"/>
+        <line num="909" type="method" name="round" visibility="public" complexity="1" crap="1" count="115"/>
+        <line num="914" type="stmt" count="115"/>
+        <line num="917" type="method" name="roundUp" visibility="public" complexity="1" crap="1" count="67"/>
+        <line num="919" type="stmt" count="67"/>
+        <line num="922" type="method" name="ceil" visibility="public" complexity="2" crap="2" count="135"/>
+        <line num="924" type="stmt" count="135"/>
+        <line num="925" type="stmt" count="135"/>
+        <line num="926" type="stmt" count="90"/>
+        <line num="929" type="stmt" count="45"/>
+        <line num="935" type="method" name="format" visibility="public" complexity="3" crap="3" count="61"/>
         <line num="941" type="stmt" count="61"/>
         <line num="942" type="stmt" count="61"/>
+        <line num="943" type="stmt" count="61"/>
         <line num="944" type="stmt" count="61"/>
         <line num="945" type="stmt" count="61"/>
-        <line num="946" type="stmt" count="44"/>
-        <line num="949" type="stmt" count="61"/>
-        <line num="952" type="method" name="toFloat" visibility="public" complexity="1" crap="1" count="40"/>
-        <line num="954" type="stmt" count="40"/>
-        <line num="960" type="method" name="toInt" visibility="public" complexity="3" crap="3" count="43"/>
-        <line num="962" type="stmt" count="43"/>
-        <line num="963" type="stmt" count="43"/>
-        <line num="964" type="stmt" count="43"/>
-        <line num="965" type="stmt" count="2"/>
-        <line num="968" type="stmt" count="41"/>
-        <line num="974" type="method" name="fromFloat" visibility="public" complexity="2" crap="2" count="47"/>
-        <line num="976" type="stmt" count="47"/>
-        <line num="977" type="stmt" count="1"/>
-        <line num="980" type="stmt" count="46"/>
-        <line num="983" type="method" name="roundDown" visibility="public" complexity="1" crap="1" count="68"/>
-        <line num="985" type="stmt" count="68"/>
-        <metrics loc="988" ncloc="869" classes="1" methods="70" coveredmethods="70" conditionals="0" coveredconditionals="0" statements="366" coveredstatements="366" elements="436" coveredelements="436"/>
+        <line num="947" type="stmt" count="61"/>
+        <line num="948" type="stmt" count="61"/>
+        <line num="949" type="stmt" count="44"/>
+        <line num="952" type="stmt" count="61"/>
+        <line num="955" type="method" name="toFloat" visibility="public" complexity="1" crap="1" count="40"/>
+        <line num="957" type="stmt" count="40"/>
+        <line num="963" type="method" name="toInt" visibility="public" complexity="3" crap="3" count="43"/>
+        <line num="965" type="stmt" count="43"/>
+        <line num="966" type="stmt" count="43"/>
+        <line num="967" type="stmt" count="43"/>
+        <line num="968" type="stmt" count="2"/>
+        <line num="971" type="stmt" count="41"/>
+        <line num="977" type="method" name="fromFloat" visibility="public" complexity="2" crap="2" count="47"/>
+        <line num="979" type="stmt" count="47"/>
+        <line num="980" type="stmt" count="1"/>
+        <line num="983" type="stmt" count="46"/>
+        <line num="986" type="method" name="roundDown" visibility="public" complexity="1" crap="1" count="68"/>
+        <line num="988" type="stmt" count="68"/>
+        <metrics loc="991" ncloc="871" classes="1" methods="70" coveredmethods="70" conditionals="0" coveredconditionals="0" statements="367" coveredstatements="367" elements="437" coveredelements="437"/>
       </file>
     </package>
     <package name="BCMathExtended\Concerns">
@@ -680,6 +681,6 @@
         <metrics loc="225" ncloc="197" classes="1" methods="15" coveredmethods="15" conditionals="0" coveredconditionals="0" statements="90" coveredstatements="90" elements="105" coveredelements="105"/>
       </file>
     </package>
-    <metrics files="4" loc="1497" ncloc="1306" classes="4" methods="108" coveredmethods="108" conditionals="0" coveredconditionals="0" statements="543" coveredstatements="543" elements="651" coveredelements="651"/>
+    <metrics files="4" loc="1500" ncloc="1308" classes="4" methods="108" coveredmethods="108" conditionals="0" coveredconditionals="0" statements="544" coveredstatements="544" elements="652" coveredelements="652"/>
   </project>
 </coverage>
