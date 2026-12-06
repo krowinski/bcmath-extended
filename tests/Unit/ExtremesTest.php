@@ -225,6 +225,24 @@ final class ExtremesTest extends TestCase
         self::assertSame('-12300', (string)BC::convertToNumber('-1.23E+4'));
     }
 
+    public function testTrailingZeroesAreTrimmedOnlyWhereTheyAreFractional(): void
+    {
+        self::assertSame('100', (string)BC::add('100', 0));
+        self::assertSame('100', (string)BC::mul('10', '10'));
+        self::assertSame('2.2', (string)BC::add('1.10', '1.10'));
+        self::assertSame('5', (string)BC::sub('5.5', '0.5'));
+        self::assertSame('0.125', (string)BC::div(1, 8));
+        self::assertSame('0', (string)BC::sub(1, 1));
+        self::assertSame('0', (string)BC::mul('0.0', '5.00'));
+        self::assertSame('-10', (string)BC::mul('-2.50', '4'));
+        self::assertSame('1000000', (string)BC::mul('1000', '1000'));
+        self::assertSame('0.1', (string)BC::mul('0.10', '1'));
+
+        BC::setTrimTrailingZeroes(false);
+        self::assertSame('2.20', (string)BC::add('1.10', '1.10', 2));
+        self::assertSame('100', (string)BC::mul('10', '10', 0));
+    }
+
     public function testDivisionAndModuloExtremes(): void
     {
         self::assertSame('-2', (string)BC::intdiv('-7', 3));
