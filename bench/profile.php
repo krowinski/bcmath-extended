@@ -28,6 +28,10 @@ $calls = [
     'median' => static fn () => BC::median($list, 10),
     'max' => static fn () => BC::max($list),
     'decbin' => static fn () => BC::decbin('123456789012345678901234567890'),
+    'add' => static fn () => BC::add('123456789.123456789', '987654321.987654321', 20),
+    'compare' => static fn () => BC::compare('123456789.123456789', '123456789.123456788'),
+    'sum' => static fn () => BC::sum($list),
+    'divmod' => static fn () => BC::divmod('-123456789.5', '7'),
 ];
 
 if (!extension_loaded('xdebug')) {

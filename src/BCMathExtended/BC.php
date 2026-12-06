@@ -234,15 +234,18 @@ class BC
 
     protected static function trimTrailingZeroes(int|string|Number $number): Number
     {
-        $number = (string)$number;
+        $text = (string)$number;
 
-        if (static::hasDecimalPoint($number)) {
-            $number = rtrim($number, '0');
+        // nothing to cut: reuse the object instead of parsing the same text again
+        if ($number instanceof Number && ($text[-1] !== '0' || !str_contains($text, '.'))) {
+            return $number;
         }
 
-        $number = rtrim($number, '.') ?: '0';
+        if (static::hasDecimalPoint($text)) {
+            $text = rtrim($text, '0');
+        }
 
-        return new Number($number);
+        return new Number(rtrim($text, '.') ?: '0');
     }
 
     /**
