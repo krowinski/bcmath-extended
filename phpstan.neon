@@ -7,3 +7,7 @@ parameters:
     - tests
   ignoreErrors:
     - identifier: missingType.iterableValue
+    - identifiers: [argument.type, offsetAccess.nonOffsetAccessible, cast.string, foreach.nonIterable, match.unhandled]
+      path: tests/Unit/ReferenceTest.php
+    - message: '#BcMath.Number constructor expects int\|numeric-string, (non-empty-)?string given#'
+      path: src

@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace BCMathExtended;
 
 use BcMath\Number;
-use Closure;
 use InvalidArgumentException;
 use RoundingMode;
 
 class BC
 {
+    use Concerns\Statistics;
+    use Concerns\Integers;
+    use Concerns\Transcendental;
+
     public const int COMPARE_EQUAL = 0;
     public const int COMPARE_LEFT_GREATER = 1;
     public const int COMPARE_RIGHT_GREATER = -1;
@@ -25,16 +28,28 @@ class BC
 
     protected static bool $trimTrailingZeroes = true;
     private static ?int $currentScale = null;
-
     public static function rand(int|string|Number $min, int|string|Number $max): Number
     {
-        $max = static::convertToNumber($max);
-        $min = static::convertToNumber($min);
+        if (is_int($min) && is_int($max) && $min <= $max) {
+            return new Number(random_int($min, $max));
+        }
 
-        $difference = $max->sub($min)->add(1);
-        $randPercent = static::div(mt_rand(), mt_getrandmax(), 8);
+        $min = static::convertToNumber($min)->ceil();
+        $range = static::convertToNumber($max)->floor()->sub($min)->add(1);
+        if ($range->compare(0) !== static::COMPARE_LEFT_GREATER) {
+            throw new InvalidArgumentException('Max can\'t be less than min');
+        }
+        if ($range->compare(PHP_INT_MAX) !== static::COMPARE_LEFT_GREATER) {
+            return $min->add(random_int(0, (int)(string)$range - 1));
+        }
 
-        return $difference->mul($randPercent, 8)->add($min, 0);
+        // enough random digits (+18) to make the modulo bias negligible
+        $digits = '';
+        for ($i = strlen((string)$range) + 18; $i > 0; $i -= 18) {
+            $digits .= str_pad((string)random_int(0, 999999999999999999), 18, '0', STR_PAD_LEFT);
+        }
+
+        return (new Number($digits))->mod($range)->add($min);
     }
 
     public static function convertToNumber(int|string|Number $number): Number
@@ -49,32 +64,76 @@ class BC
 
         // check if number is in scientific notation, first use stripos as is faster than preg_match
         if (stripos($number, 'E') !== false && preg_match('/(-?(\d+\.)?\d+)E([+-]?)(\d+)/i', $number, $regs)) {
-            // calculate final scale of number
-            $scale = (int)$regs[4] + static::getDecimalsLength($regs[1]);
-            $pow = static::pow(10, $regs[4], $scale);
-            if ($regs[3] === '-') {
-                $number = static::div($regs[1], $pow, $scale);
-            } else {
-                $number = static::mul($pow, $regs[1], $scale);
-            }
-            $number = static::formatTrailingZeroes($number);
+            return static::formatTrailingZeroes(self::expandScientific($regs[1], (int)$regs[4], $regs[3] === '-'));
+        }
+
+        // plain decimals (the common case) need no sanitizing
+        if ($number !== '-0' && preg_match('/^-?\d+(?:\.\d+)?$/D', $number) === 1) {
+            return new Number($number);
         }
 
         return static::parseToNumber($number);
     }
 
+    /**
+     * Moves the decimal point by the exponent. The result has exponent + decimals of the mantissa
+     * digits (what the former pow()/mul()/div() based conversion produced), so "5E+3" is "5000.000"
+     * until trailing zeros are trimmed.
+     */
+    private static function expandScientific(string $mantissa, int $exponent, bool $negativeExponent): Number
+    {
+        [$integer, $fraction] = explode('.', ltrim($mantissa, '-')) + [
+            1 => '',
+        ];
+        $scale = $exponent + strlen($fraction);
+        $digits = $integer . $fraction;
+        $point = strlen($integer) + ($negativeExponent ? -$exponent : $exponent);
+
+        if ($point <= 0) {
+            [$integer, $fraction] = ['0', str_repeat('0', -$point) . $digits];
+        } elseif ($point >= strlen($digits)) {
+            [$integer, $fraction] = [$digits . str_repeat('0', $point - strlen($digits)), ''];
+        } else {
+            [$integer, $fraction] = [substr($digits, 0, $point), substr($digits, $point)];
+        }
+
+        $integer = ltrim($integer, '0') ?: '0';
+        $fraction = str_pad($fraction, $scale, '0');
+        $isZero = trim($integer . $fraction, '0') === '';
+
+        return new Number(($mantissa[0] === '-' && !$isZero ? '-' : '') . $integer . ($scale > 0 ? '.' . $fraction : ''));
+    }
+
     public static function getDecimalsLength(int|string|Number $number): int
     {
-        if (static::isFloat($number)) {
+        if (static::hasDecimalPoint($number)) {
             return strcspn(strrev((string)$number), '.');
         }
 
         return 0;
     }
 
-    protected static function isFloat(int|string|Number $number): bool
+    protected static function hasDecimalPoint(int|string|Number $number): bool
     {
         return str_contains((string)$number, '.');
+    }
+
+    /**
+     * True only when the value has a non-zero fractional part ("5.0" is an integer, "5.1" is not).
+     */
+    protected static function isFloat(int|string|Number $number): bool
+    {
+        $number = (string)$number;
+
+        return str_contains($number, '.') && preg_match('/\.\d*[1-9]/', $number) === 1;
+    }
+
+    /**
+     * Drops a meaningless ".0" tail (callers must already know the value is an integer).
+     */
+    protected static function toInteger(Number $number): Number
+    {
+        return static::hasDecimalPoint($number) ? $number->floor() : $number;
     }
 
     public static function pow(
@@ -86,9 +145,19 @@ class BC
         $exponent = static::convertToNumber($exponent);
 
         if (static::isFloat($exponent)) {
+            if ($base->compare(0) === static::COMPARE_RIGHT_GREATER) {
+                throw new InvalidArgumentException('Base has to be positive for a fractional exponent');
+            }
+            if (static::isZero($base)) {
+                if (static::isNegative($exponent)) {
+                    throw new InvalidArgumentException('Division by zero');
+                }
+
+                return new Number(0);
+            }
             $r = static::powFractional($base, $exponent, self::getScaleForMethod($scale));
         } else {
-            $r = $base->pow($exponent, self::getScaleForMethod($scale));
+            $r = $base->pow(static::toInteger($exponent), self::getScaleForMethod($scale));
         }
 
         return static::formatTrailingZeroes($r);
@@ -124,10 +193,7 @@ class BC
             return $number;
         }
 
-        if (is_int($number)) {
-            return new Number($number);
-        }
-
+        // lenient by design (covered by tests): everything except digits, sign and dot is dropped
         $number = str_replace(
             '+',
             '',
@@ -140,6 +206,7 @@ class BC
         if ($number === '-0' || !is_numeric($number)) {
             $number = 0;
         }
+
         return new Number($number);
     }
 
@@ -169,7 +236,7 @@ class BC
     {
         $number = (string)$number;
 
-        if (static::isFloat($number)) {
+        if (static::hasDecimalPoint($number)) {
             $number = rtrim($number, '0');
         }
 
@@ -178,16 +245,70 @@ class BC
         return new Number($number);
     }
 
-    public static function exp(int|string|Number $number): Number
+    /**
+     * @param int|null $scale digits to keep (null = DEFAULT_SCALE digits)
+     */
+    public static function exp(int|string|Number $number, ?int $scale = null): Number
+    {
+        $work = static::workScale($scale);
+
+        return static::finalizeScale(static::expWork($number, $work), $scale, $work);
+    }
+
+    /**
+     * exp() computed with $work digits, not trimmed.
+     */
+    protected static function expWork(int|string|Number $number, int $work): Number
     {
         $number = static::convertToNumber($number);
-        $scale = static::DEFAULT_SCALE;
-        $result = new Number(1);
-        for ($i = 299; $i > 0; --$i) {
-            $result = $result->div($i, $scale)->mul($number, $scale)->add(1);
+        $size = abs((float)(string)$number);
+        if ($size === 0.0) {
+            return new Number(1);
+        }
+        if ($size > 1e6) {
+            throw new InvalidArgumentException('Number is too big for exp()');
         }
 
-        return self::trimTrailingZeroes($result);
+        // exp(x) = exp(x / 2^k) ^ (2^k): with |x / 2^k| < 1/256 the series needs ~30 terms, not hundreds.
+        // Squaring doubles the relative error k times and a big result has integer digits that use
+        // up precision, so the guard digits cover both.
+        $halvings = max(0, (int)ceil(log($size, 2))) + 8;
+        $digits = $work + $halvings + 5 + (static::isNegative($number) ? 0 : (int)($size * 0.4343));
+
+        $reduced = $number->div((new Number(2))->pow($halvings), $digits);
+        $sum = new Number(1);
+        $term = new Number(1);
+        for ($i = 1; ; ++$i) {
+            $term = $term->mul($reduced, $digits)->div($i, $digits);
+            if ($term->compare(0) === static::COMPARE_EQUAL) {
+                break;
+            }
+            $sum = $sum->add($term);
+        }
+        for ($i = 0; $i < $halvings; ++$i) {
+            $sum = $sum->mul($sum, $digits);
+        }
+
+        return $sum;
+    }
+
+    /**
+     * Scale used internally; guard digits make the last requested digits correct.
+     */
+    protected static function workScale(?int $scale): int
+    {
+        return ($scale ?? static::DEFAULT_SCALE) + 20;
+    }
+
+    /**
+     * Cuts a result computed with guard digits to the requested scale (null = DEFAULT_SCALE digits).
+     * Rounding the guard digits away first turns 2.9999...9 into 3.
+     */
+    protected static function finalizeScale(Number $number, ?int $scale, int $work): Number
+    {
+        $scale ??= static::DEFAULT_SCALE;
+
+        return self::trimTrailingZeroes($number->round($work - 5)->add(0, $scale));
     }
 
     public static function mul(
@@ -210,7 +331,7 @@ class BC
     ): Number {
         $divisor = static::convertToNumber($divisor);
 
-        if ((string)static::trimTrailingZeroes($divisor) === '0') {
+        if (static::isZero($divisor)) {
             throw new InvalidArgumentException('Division by zero');
         }
 
@@ -219,37 +340,70 @@ class BC
         return static::formatTrailingZeroes($r);
     }
 
-    public static function log(int|string|Number $number): string|Number
+    /**
+     * Natural logarithm. Returns '-INF' for 0 and 'NAN' for negative numbers.
+     *
+     * @param int|null $scale digits to keep (null = DEFAULT_SCALE digits)
+     */
+    public static function log(int|string|Number $number, ?int $scale = null): string|Number
     {
         $number = static::convertToNumber($number);
-        if ((string)$number === '0') {
+        if ($number->compare(0) === static::COMPARE_EQUAL) {
             return '-INF';
         }
-        if ($number->compare('0') === static::COMPARE_RIGHT_GREATER) {
+        if ($number->compare(0) === static::COMPARE_RIGHT_GREATER) {
             return 'NAN';
         }
 
-        $scale = static::DEFAULT_SCALE;
+        $work = static::workScale($scale);
+
+        // float log() overflows/underflows outside ~1e±300 and exp() loses precision for big
+        // arguments, so use ln(x) = ln(x / 10^k) + k * ln(10)
+        $k = self::decimalExponent((string)$number);
+        if (abs($k) > 20) {
+            $shifter = static::pow(10, abs($k), 0);
+            $shifted = $k > 0 ? $number->div($shifter, $work) : $number->mul($shifter);
+            $ln10 = static::convertToNumber(static::log(10, $work));
+
+            return static::finalizeScale(
+                static::convertToNumber(static::log($shifted, $work))->add($ln10->mul($k, $work), $work),
+                $scale,
+                $work
+            );
+        }
+
         $m = (string)log((float)(string)$number);
-        $x = $number->div(static::exp($m), $scale)->sub(1, $scale);
+        $x = $number->div(static::expWork($m, $work), $work)->sub(1, $work);
 
         $res = new Number(0);
         $pow = new Number(1);
 
         $i = 1;
         do {
-            $pow = $pow->mul($x, $scale);
-            $sum = $pow->div($i, $scale);
+            $pow = $pow->mul($x, $work);
+            $sum = $pow->div($i, $work);
 
             if ($i % 2 === 1) {
-                $res = $res->add($sum, $scale);
+                $res = $res->add($sum, $work);
             } else {
-                $res = $res->sub($sum, $scale);
+                $res = $res->sub($sum, $work);
             }
             ++$i;
-        } while ($sum->compare(0, $scale));
+        } while ($sum->compare(0, $work));
 
-        return self::trimTrailingZeroes($res->add($m, $scale));
+        return static::finalizeScale($res->add(static::convertToNumber($m), $work), $scale, $work);
+    }
+
+    /**
+     * floor(log10(x)) for a positive plain decimal string, e.g. "1234.5" => 3, "0.0012" => -3.
+     */
+    private static function decimalExponent(string $number): int
+    {
+        if ($number[0] !== '0') {
+            return (strpos($number, '.') ?: strlen($number)) - 1;
+        }
+
+        return -(strspn($number, '0', 2) + 1);
     }
 
     public static function compare(
@@ -295,22 +449,29 @@ class BC
      */
     public static function max(...$values): null|Number
     {
-        $max = null;
-        foreach (static::parseValues($values) as $number) {
-            $number = static::convertToNumber((string)$number);
-            if ($max === null) {
-                $max = $number;
-            } elseif ($max->compare($number) === static::COMPARE_RIGHT_GREATER) {
-                $max = $number;
+        return static::extreme($values, static::COMPARE_RIGHT_GREATER);
+    }
+
+    /**
+     * First value, replaced by every later one that compares to the current result as $replaceWhen.
+     *
+     * @param array<mixed> $values
+     */
+    protected static function extreme(array $values, int $replaceWhen): null|Number
+    {
+        $result = null;
+        foreach (static::numbers(static::parseValues($values)) as $number) {
+            if ($result === null || $result->compare($number) === $replaceWhen) {
+                $result = $number;
             }
         }
 
-        return $max;
+        return $result;
     }
 
     protected static function parseValues(array $values): array
     {
-        if (is_array($values[0])) {
+        if (isset($values[0]) && is_array($values[0])) {
             $values = $values[0];
         }
 
@@ -322,17 +483,7 @@ class BC
      */
     public static function min(...$values): null|Number
     {
-        $min = null;
-        foreach (static::parseValues($values) as $number) {
-            $number = static::convertToNumber((string)$number);
-            if ($min === null) {
-                $min = $number;
-            } elseif ($min->compare($number) === static::COMPARE_LEFT_GREATER) {
-                $min = $number;
-            }
-        }
-
-        return $min;
+        return static::extreme($values, static::COMPARE_LEFT_GREATER);
     }
 
     public static function powMod(
@@ -343,12 +494,13 @@ class BC
     ): Number {
         $base = static::convertToNumber($base);
         $exponent = static::convertToNumber($exponent);
+        $modulus = static::convertToNumber($modulus);
 
         if (static::isNegative($exponent)) {
             throw new InvalidArgumentException('Exponent can\'t be negative');
         }
 
-        if ((string)static::trimTrailingZeroes($modulus) === '0') {
+        if (static::isZero($modulus)) {
             throw new InvalidArgumentException('Modulus can\'t be zero');
         }
 
@@ -364,24 +516,82 @@ class BC
                 self::getScaleForMethod($scale)
             );
         } else {
-            $r = $base->powmod($exponent, $modulus, self::getScaleForMethod($scale));
+            $r = static::toInteger($base)->powmod(
+                static::toInteger($exponent),
+                static::toInteger($modulus),
+                self::getScaleForMethod($scale)
+            );
         }
 
         return static::formatTrailingZeroes($r);
     }
 
-    protected static function isNegative(int|string|Number $number): bool
+    /**
+     * -1, 0 or 1. Independent of the current scale ("-0.0000001" is negative).
+     */
+    public static function sign(int|string|Number $number): int
     {
-        return strncmp('-', (string)$number, 1) === 0;
+        $number = (string)static::convertToNumber($number);
+        if (strspn($number, '-0.') === strlen($number)) {
+            return 0;
+        }
+
+        return $number[0] === '-' ? -1 : 1;
     }
 
+    public static function isNegative(int|string|Number $number): bool
+    {
+        return static::sign($number) < 0;
+    }
+
+    public static function isPositive(int|string|Number $number): bool
+    {
+        return static::sign($number) > 0;
+    }
+
+    public static function isZero(int|string|Number $number): bool
+    {
+        return static::sign($number) === 0;
+    }
+
+    /**
+     * True for values without a fractional part ("5", "5.0", "1E3").
+     */
+    public static function isInteger(int|string|Number $number): bool
+    {
+        return !static::isFloat(static::convertToNumber($number));
+    }
+
+    public static function isEven(int|string|Number $number): bool
+    {
+        return (int)substr((string)static::toIntegerOrFail($number), -1) % 2 === 0;
+    }
+
+    public static function isOdd(int|string|Number $number): bool
+    {
+        return !static::isEven($number);
+    }
+
+    protected static function toIntegerOrFail(int|string|Number $number, string $message = 'Number has to be an integer'): Number
+    {
+        $number = static::convertToNumber($number);
+        if (static::isFloat($number)) {
+            throw new InvalidArgumentException($message);
+        }
+
+        return static::toInteger($number);
+    }
+
+    /**
+     * $x - floor($x / $y) * $y with the quotient cut to $scale digits first (bcmod gives wrong
+     * results for some operands, e.g. bcmod(9.9999E-10, -0.00056, 9) should be -0.000559999).
+     * Because of that cut the result depends on the scale for small scales; divmod() does not.
+     */
     public static function mod(
         int|string|Number $dividend,
         int|string|Number $divisor,
         ?int $scale = null
     ): Number {
-        // bcmod is not working properly - for example bcmod(9.9999E-10, -0.00056, 9) should return '-0.000559999' but returns 0.0000000
-        // let use this $x - floor($x/$y) * $y;
         return static::formatTrailingZeroes(
             static::sub(
                 $dividend,
@@ -401,59 +611,83 @@ class BC
         );
     }
 
-    public static function floor(int|string|Number $number): Number
+    /**
+     * Integer division truncated toward zero, like PHP's intdiv() (5.5 / 2 => 2, -5.5 / 2 => -2).
+     * Use divmod() for the floor variant that pairs with mod().
+     */
+    public static function intdiv(int|string|Number $dividend, int|string|Number $divisor): Number
     {
-        return static::convertToNumber($number)->floor();
+        $divisor = static::convertToNumber($divisor);
+        if (static::isZero($divisor)) {
+            throw new InvalidArgumentException('Division by zero');
+        }
+
+        return static::formatTrailingZeroes(static::convertToNumber($dividend)->div($divisor, 0));
+    }
+
+    /**
+     * [floor(dividend / divisor), mod(dividend, divisor)] without losing precision
+     * (dividend = quotient * divisor + remainder, remainder has the sign of the divisor).
+     *
+     * @return array{Number, Number}
+     */
+    public static function divmod(int|string|Number $dividend, int|string|Number $divisor): array
+    {
+        $dividend = static::convertToNumber($dividend);
+        $divisor = static::convertToNumber($divisor);
+        if (static::isZero($divisor)) {
+            throw new InvalidArgumentException('Division by zero');
+        }
+
+        $quotient = $dividend->div($divisor, 0);
+        $remainder = $dividend->sub($quotient->mul($divisor));
+        if (!static::isZero($remainder) && static::isNegative($remainder) !== static::isNegative($divisor)) {
+            $quotient = $quotient->sub(1);
+            $remainder = $remainder->add($divisor);
+        }
+
+        return [static::formatTrailingZeroes($quotient), static::formatTrailingZeroes($remainder)];
+    }
+
+    public static function floor(int|string|Number $number, int $precision = 0): Number
+    {
+        $number = static::convertToNumber($number);
+        if ($precision === 0) {
+            return $number->floor();
+        }
+
+        return static::formatTrailingZeroes($number->round($precision, RoundingMode::NegativeInfinity));
+    }
+
+    /**
+     * Cuts digits toward zero: truncate(-1.239, 2) => -1.23.
+     */
+    public static function truncate(int|string|Number $number, int $precision = 0): Number
+    {
+        return static::formatTrailingZeroes(static::convertToNumber($number)->round($precision, RoundingMode::TowardsZero));
     }
 
     public static function fact(int|string|Number $number): Number
     {
-        $number = static::convertToNumber($number);
+        $number = static::toIntegerOrFail($number);
 
-        if (static::isFloat($number)) {
-            throw new InvalidArgumentException('Number has to be an integer');
-        }
         if (static::isNegative($number)) {
             throw new InvalidArgumentException('Number has to be greater than or equal to 0');
         }
 
+        // multiply plain ints while they fit and touch the big number once per group
         $return = new Number(1);
-        for ($i = 2; $i <= (int)(string)$number; ++$i) {
-            $return = $return->mul($i);
+        $group = 1;
+        $limit = (int)(string)$number;
+        for ($i = 2; $i <= $limit; ++$i) {
+            if ($group > intdiv(PHP_INT_MAX, $i)) {
+                $return = $return->mul($group);
+                $group = 1;
+            }
+            $group *= $i;
         }
 
-        return $return;
-    }
-
-    public static function hexdec(string $hex): string
-    {
-        $remainingDigits = str_replace('0x', '', substr($hex, 0, -1));
-        $lastDigitToDecimal = (string)hexdec(substr($hex, -1));
-
-        if ($remainingDigits === '') {
-            return $lastDigitToDecimal;
-        }
-
-        return (string)static::add(
-            static::mul(
-                16,
-                static::hexdec($remainingDigits)
-            ),
-            $lastDigitToDecimal,
-            0
-        );
-    }
-
-    public static function dechex(int|string|Number $decimal): string
-    {
-        $quotient = static::div($decimal, 16, 0);
-        $remainderToHex = dechex((int)(string)static::mod($decimal, 16));
-
-        if ($quotient->compare(0) === static::COMPARE_EQUAL) {
-            return $remainderToHex;
-        }
-
-        return static::dechex($quotient) . $remainderToHex;
+        return $return->mul($group);
     }
 
     public static function bitAnd(int|string|Number $leftOperand, int|string|Number $rightOperand): Number
@@ -466,15 +700,8 @@ class BC
         int|string|Number $rightOperand,
         string $operator
     ): Number {
-        $leftOperand = static::convertToNumber($leftOperand);
-        $rightOperand = static::convertToNumber($rightOperand);
-
-        if (static::isFloat($leftOperand)) {
-            throw new InvalidArgumentException('Left operator has to be an integer');
-        }
-        if (static::isFloat($rightOperand)) {
-            throw new InvalidArgumentException('Right operator has to be an integer');
-        }
+        $leftOperand = static::toIntegerOrFail($leftOperand, 'Left operator has to be an integer');
+        $rightOperand = static::toIntegerOrFail($rightOperand, 'Right operator has to be an integer');
 
         $leftOperandNegative = static::isNegative($leftOperand);
         $rightOperandNegative = static::isNegative($rightOperand);
@@ -516,43 +743,97 @@ class BC
         return new Number($isNegative ? '-' . $result : $result);
     }
 
+    /**
+     * One byte (chr of the digit value) per digit of $base, most significant first.
+     */
     public static function dec2bin(string $number, int $base = self::MAX_BASE): string
     {
-        return static::decBaseHelper(
-            $base,
-            static function (int $base) use ($number): string {
-                $value = '';
-                if ($number === '0') {
-                    return chr((int)$number);
-                }
-
-                while (self::compare($number, 0) !== self::COMPARE_EQUAL) {
-                    $rest = self::mod($number, $base);
-                    $number = self::div($number, $base);
-                    $value = chr((int)(string)$rest) . $value;
-                }
-
-                return $value;
-            }
-        );
+        return implode('', array_map('chr', static::toDigits($number, $base)));
     }
 
     /**
-     * @param Closure(int): string $closure
+     * Digit values of a non-negative integer in $base (2..MAX_BASE), most significant first.
+     *
+     * @return non-empty-list<int>
      */
-    protected static function decBaseHelper(int $base, Closure $closure): string
+    protected static function toDigits(int|string|Number $decimal, int $base): array
+    {
+        $digits = [];
+        $width = static::chunkDigits($base);
+        foreach (static::toChunks($decimal, $base) as $rest) {
+            for ($i = $width; $i > 0; --$i) {
+                $digits[] = $rest % $base;
+                $rest = intdiv($rest, $base);
+            }
+        }
+        while (count($digits) > 1 && end($digits) === 0) {
+            array_pop($digits);
+        }
+
+        return array_reverse($digits) ?: [0];
+    }
+
+    /**
+     * |integer part| split into groups of chunkDigits($base) digits, each group as a PHP int,
+     * least significant group first (empty for 0).
+     *
+     * @return list<int>
+     */
+    protected static function toChunks(int|string|Number $decimal, int $base): array
+    {
+        $number = static::abs(static::convertToNumber($decimal)->round(0, RoundingMode::TowardsZero));
+        // base^digits <= 2^52, so it is a plain int
+        $divisor = new Number($base ** static::chunkDigits($base));
+
+        $chunks = [];
+        while ($number->compare(0) === static::COMPARE_LEFT_GREATER) {
+            [$number, $rest] = $number->divmod($divisor);
+            $chunks[] = (int)(string)$rest;
+        }
+
+        return $chunks;
+    }
+
+    /**
+     * $result * base^$length + $value, i.e. appends a group of $length digits.
+     */
+    protected static function appendChunk(Number $result, int $value, int $length, int $base): Number
+    {
+        // $length <= chunkDigits($base), so base^length is a plain int
+        return $result->mul($base ** $length)->add($value);
+    }
+
+    /**
+     * Inverse of toDigits(); digits may exceed $base - 1 (they are weighted, not validated).
+     *
+     * @param list<int> $digits
+     */
+    protected static function fromDigits(array $digits, int $base): Number
+    {
+        $result = new Number(0);
+        foreach (array_chunk($digits, static::chunkDigits($base)) as $part) {
+            $value = 0;
+            foreach ($part as $digit) {
+                $value = $value * $base + $digit;
+            }
+            $result = static::appendChunk($result, $value, count($part), $base);
+        }
+
+        return $result;
+    }
+
+    /**
+     * How many digits of $base fit into 2^52, so a group of them is an exact PHP int.
+     *
+     * @return positive-int
+     */
+    protected static function chunkDigits(int $base): int
     {
         if ($base < 2 || $base > static::MAX_BASE) {
             throw new InvalidArgumentException('Invalid Base: ' . $base);
         }
-        $orgScale = static::getScale();
-        static::setScale(0);
 
-        $value = $closure($base);
-
-        static::setScale($orgScale);
-
-        return $value;
+        return max(1, intdiv(52, (int)ceil(log($base, 2))));
     }
 
     public static function setScale(int $scale): void
@@ -574,52 +855,37 @@ class BC
     {
         $number = static::convertToNumber($number);
 
-        if (static::isNegative($number)) {
-            $number = substr((string)$number, 1);
-        }
+        $string = (string)$number;
 
-        return static::parseToNumber($number);
+        return $string[0] === '-' ? new Number(substr($string, 1)) : $number;
     }
 
     protected static function alignBinLength(string $string, int $length): string
     {
-        return str_pad($string, $length, static::dec2bin('0'), STR_PAD_LEFT);
+        return str_pad($string, $length, chr(0), STR_PAD_LEFT);
     }
 
     protected static function recalculateNegative(string $number): string
     {
-        $xor = str_repeat(static::dec2bin((string)(static::MAX_BASE - 1)), strlen($number));
+        $xor = str_repeat(chr(static::MAX_BASE - 1), strlen($number));
         $number ^= $xor;
         for ($i = strlen($number) - 1; $i >= 0; --$i) {
-            $byte = ord($number[$i]);
-            if (++$byte !== static::MAX_BASE) {
-                $number[$i] = chr($byte);
-                break;
+            $byte = ord($number[$i]) + 1;
+            $number[$i] = chr($byte % static::MAX_BASE);
+            if ($byte !== static::MAX_BASE) {
+                return $number;
             }
         }
 
-        return $number;
+        // carry out of the most significant byte (e.g. magnitude 256 = 0x01 0x00)
+        return chr(1) . $number;
     }
 
     public static function bin2dec(int|string|Number $binary, int $base = self::MAX_BASE): string
     {
-        $binary = (string)$binary;
+        $bytes = (string)$binary;
 
-        return static::decBaseHelper(
-            $base,
-            static function (int $base) use ($binary): string {
-                $size = strlen($binary);
-                $return = '0';
-
-                for ($i = 0; $i < $size; ++$i) {
-                    $element = ord($binary[$i]);
-                    $power = self::pow($base, $size - $i - 1);
-                    $return = self::add($return, self::mul($element, $power));
-                }
-
-                return (string)$return;
-            }
-        );
+        return (string)static::fromDigits(array_map('ord', str_split($bytes)), $base);
     }
 
     public static function bitOr(int|string|Number $leftOperand, int|string|Number $rightOperand): Number
@@ -650,9 +916,68 @@ class BC
         return static::convertToNumber($number)->round($precision, RoundingMode::PositiveInfinity);
     }
 
-    public static function ceil(int|string|Number $number): Number
+    public static function ceil(int|string|Number $number, int $precision = 0): Number
     {
-        return static::convertToNumber($number)->ceil();
+        $number = static::convertToNumber($number);
+        if ($precision === 0) {
+            return $number->ceil();
+        }
+
+        return static::formatTrailingZeroes($number->round($precision, RoundingMode::PositiveInfinity));
+    }
+
+    /**
+     * Like number_format(): rounds half away from zero and groups thousands.
+     */
+    public static function format(
+        int|string|Number $number,
+        int $decimals = 0,
+        string $decimalSeparator = '.',
+        string $thousandsSeparator = ','
+    ): string {
+        $decimals = max(0, $decimals);
+        $rounded = static::convertToNumber($number)->round($decimals);
+        [$integer, $fraction] = explode('.', ltrim((string)$rounded, '-')) + [
+            1 => '',
+        ];
+
+        $result = strrev(implode($thousandsSeparator, str_split(strrev($integer), 3)));
+        if ($decimals > 0) {
+            $result .= $decimalSeparator . str_pad($fraction, $decimals, '0');
+        }
+
+        return static::isNegative($rounded) ? '-' . $result : $result;
+    }
+
+    public static function toFloat(int|string|Number $number): float
+    {
+        return (float)(string)static::convertToNumber($number);
+    }
+
+    /**
+     * Truncates toward zero; throws when the value does not fit into a PHP int.
+     */
+    public static function toInt(int|string|Number $number): int
+    {
+        $integer = static::convertToNumber($number)->round(0, RoundingMode::TowardsZero);
+        if ($integer->compare(PHP_INT_MAX) === static::COMPARE_LEFT_GREATER
+            || $integer->compare(PHP_INT_MIN) === static::COMPARE_RIGHT_GREATER) {
+            throw new InvalidArgumentException('Number is out of the integer range');
+        }
+
+        return (int)(string)$integer;
+    }
+
+    /**
+     * Shortest representation that round-trips (0.1 => "0.1", not 0.1000000000000000055...).
+     */
+    public static function fromFloat(float $number): Number
+    {
+        if (!is_finite($number)) {
+            throw new InvalidArgumentException('Number has to be finite');
+        }
+
+        return static::convertToNumber(var_export($number, true));
     }
 
     public static function roundDown(int|string|Number $number, int $precision = 0): Number
