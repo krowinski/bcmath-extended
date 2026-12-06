@@ -24,29 +24,25 @@ Features
   - convertToNumber - converts scientific notation, string and int to [BcMath\Number](https://www.php.net/manual/en/class.bcmath-number.php)
     - getScale - gets current global scale 
     - getDecimalsLengthFromNumber - gets amount of decimals 
-    - hexdec - converting from hexadecimal to decimal
-    - dechex - converting from decimal to hexadecimal
-    - bin2dec - converting from binary to decimal
-    - dec2bin - converting from decimal to binary
 - new math functions 
-    - round
-    - abs 
-    - rand
-    - max
-    - min
-    - roundDown
-    - roundUp
-    - roundHalfEven
-    - ceil
-    - exp
-    - log
-    - fact
-    - pow (supports fractional)
-  - mod (supports fractional + scale)
+    - round, roundDown, roundUp, roundHalfEven, truncate
+    - floor, ceil (optional precision, e.g. `floor('1.239', 2)` => 1.23)
+    - abs, rand, max, min, clamp
+    - sign, isZero, isNegative, isPositive, isInteger, isEven, isOdd
+    - sum, average, median, variance (population or sample)
+    - exp, log (natural), log10, log2, logBase - optional scale, '-INF' / 'NAN' like before
+    - pow (supports fractional), nthRoot, cbrt, sqrt, fact
+    - pi, sin, cos, tan, atan (optional scale, any angle)
+    - mod (supports fractional + scale)
+    - intdiv (truncates like PHP), divmod (floor quotient + remainder, exact)
+    - gcd, lcm
     - bitwise operators
-        - bitXor
-        - bitOr
-        - bitAnd
+        - bitXor, bitOr, bitAnd, bitNot
+        - shiftLeft, shiftRight
+- conversions
+    - hexdec / dechex, bindec / decbin, octdec / decoct, baseConvert (bases 2-36, no float precision limit)
+    - bin2dec / dec2bin - byte based, bases 2-256
+    - format - like number_format, toInt, toFloat, fromFloat
 - proxy for [original functions](https://www.php.net/manual/en/book.bc.php)
 - all functions supports scientific notation
 - all functions are static, so it can be easily replaced by this lib
